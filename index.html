@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>智能招聘海报与多渠道文案工作台</title>
+  <style>
+    /* Zero-External-CDN Standalone Stylesheet (100% Offline & GitHub Pages Ready) */
+    *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #e2e8f0; }
+    html, body { margin: 0; padding: 0; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+    body { font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif; }
+    h1, h3, p, pre { margin: 0; }
+    button, input, select, textarea { font-family: inherit; font-size: 100%; color: inherit; margin: 0; background-color: transparent; }
+    button { cursor: pointer; }
+    img, canvas, svg { display: block; max-width: 100%; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.28); border-radius: 999px; }
+    .canvas-fit-standard { max-height: 70vh; width: auto; max-width: 100%; height: auto; }
+    .canvas-fit-long { width: 100%; max-width: 460px; height: auto; }
+    .hidden { display: none !important; }
+    .invisible { visibility: hidden; }
+    .empty\:hidden:empty { display: none; }
+    .block { display: block; } .flex { display: flex; } .inline-flex { display: inline-flex; } .grid { display: grid; }
+    .flex-1 { flex: 1 1 0%; } .flex-col { flex-direction: column; } .flex-wrap { flex-wrap: wrap; } .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; } .items-start { align-items: flex-start; }
+    .justify-center { justify-content: center; } .justify-between { justify-content: space-between; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); } .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .gap-1 { gap: 0.25rem; } .gap-1\.5 { gap: 0.375rem; } .gap-2 { gap: 0.5rem; } .gap-2\.5 { gap: 0.625rem; } .gap-3 { gap: 0.75rem; } .gap-4 { gap: 1rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-3\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.875rem; }
+    .w-full { width: 100%; } .w-1\/2 { width: 50%; } .w-8 { width: 2rem; } .w-22 { width: 5.5rem; } .w-4\.5 { width: 1.125rem; }
+    .h-7 { height: 1.75rem; } .h-8 { height: 2rem; } .h-9 { height: 2.25rem; } .h-14 { height: 3.5rem; } .h-24 { height: 6rem; } .h-4\.5 { height: 1.125rem; }
+    .min-h-screen { min-height: 100vh; } .min-h-\[380px\] { min-height: 380px; }
+    .max-h-64 { max-height: 16rem; } .max-h-96 { max-height: 24rem; } .max-h-\[calc\(100vh-76px\)\] { max-height: calc(100vh - 76px); }
+    .max-w-lg { max-width: 32rem; } .max-w-2xl { max-width: 42rem; } .max-w-\[146px\] { max-width: 146px; } .max-w-\[1760px\] { max-width: 1760px; }
+    .mx-auto { margin-left: auto; margin-right: auto; } .my-auto { margin-top: auto; margin-bottom: auto; }
+    .mb-0\.5 { margin-bottom: 0.125rem; } .mb-1 { margin-bottom: 0.25rem; } .mt-1 { margin-top: 0.25rem; }
+    .p-1 { padding: 0.25rem; } .p-2 { padding: 0.5rem; } .p-2\.5 { padding: 0.625rem; } .p-3 { padding: 0.75rem; } .p-3\.5 { padding: 0.875rem; } .p-4 { padding: 1rem; } .p-5 { padding: 1.25rem; }
+    .px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; } .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; } .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; } .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; } .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; } .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; } .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; } .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .pt-0\.5 { padding-top: 0.125rem; } .pt-1 { padding-top: 0.25rem; } .pt-2 { padding-top: 0.5rem; }
+    .pb-1 { padding-bottom: 0.25rem; } .pb-2 { padding-bottom: 0.5rem; } .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pl-2\.5 { padding-left: 0.625rem; } .pr-1 { padding-right: 0.25rem; } .pr-1\.5 { padding-right: 0.375rem; }
+    .fixed { position: fixed; } .sticky { position: sticky; } .relative { position: relative; } .absolute { position: absolute; }
+    .inset-0 { inset: 0; } .top-0 { top: 0; } .bottom-5 { bottom: 1.25rem; } .right-5 { right: 1.25rem; } .-top-1\.5 { top: -0.375rem; } .-right-1\.5 { right: -0.375rem; }
+    .z-30 { z-index: 30; } .z-50 { z-index: 50; }
+    .overflow-hidden { overflow: hidden; } .overflow-x-auto { overflow-x: auto; } .overflow-y-auto { overflow-y: auto; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; } .whitespace-pre-wrap { white-space: pre-wrap; }
+    .text-left { text-align: left; } .text-center { text-align: center; }
+    .text-\[10px\] { font-size: 10px; } .text-\[11px\] { font-size: 11px; } .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; } .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .font-medium { font-weight: 500; } .font-semibold { font-weight: 600; } .font-bold { font-weight: 700; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .leading-none { line-height: 1; } .leading-relaxed { line-height: 1.625; }
+    .rounded { border-radius: 0.25rem; } .rounded-md { border-radius: 0.375rem; } .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; } .rounded-2xl { border-radius: 1rem; } .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; } .border-b { border-bottom-width: 1px; } .border-t { border-top-width: 1px; } .border-l { border-left-width: 1px; }
+    .border-slate-100 { border-color: #f1f5f9; } .border-slate-200, .border-slate-200\/70, .border-slate-200\/80 { border-color: #e2e8f0; }
+    .border-slate-300 { border-color: #cbd5e1; } .border-slate-900 { border-color: #0f172a; } .border-blue-200, .border-blue-200\/80, .border-blue-200\/90 { border-color: #bfdbfe; }
+    .border-blue-600 { border-color: #2563eb; } .border-blue-500\/60 { border-color: rgba(59,130,246,0.6); }
+    .border-indigo-200, .border-indigo-200\/80 { border-color: #c7d2fe; } .border-emerald-200 { border-color: #a7f3d0; }
+    .border-amber-200 { border-color: #fde68a; } .border-rose-200 { border-color: #fecdd3; }
+    .bg-white { background-color: #ffffff; } .bg-slate-50, .bg-slate-50\/50, .bg-slate-50\/70 { background-color: #f8fafc; }
+    .bg-slate-100, .bg-slate-100\/80, .bg-slate-100\/90 { background-color: #f1f5f9; }
+    .bg-slate-700 { background-color: #334155; } .bg-slate-800 { background-color: #1e293b; } .bg-slate-900 { background-color: #0f172a; }
+    .bg-blue-50, .bg-blue-50\/50, .bg-blue-50\/70, .bg-blue-50\/75, .bg-blue-50\/80 { background-color: #eff6ff; }
+    .bg-blue-500\/15 { background-color: rgba(59,130,246,0.15); } .bg-blue-600 { background-color: #2563eb; }
+    .bg-indigo-50 { background-color: #eef2ff; } .bg-indigo-600 { background-color: #4f46e5; }
+    .bg-emerald-50 { background-color: #ecfdf5; } .bg-emerald-500\/15 { background-color: rgba(16,185,129,0.15); } .bg-emerald-600 { background-color: #059669; }
+    .bg-amber-50, .bg-amber-50\/70, .bg-amber-50\/80 { background-color: #fffbeb; } .bg-amber-100 { background-color: #fef3c7; }
+    .bg-rose-50, .bg-rose-50\/40 { background-color: #fff1f2; } .bg-rose-500 { background-color: #f43f5e; }
+    .bg-black\/45 { background-color: rgba(0,0,0,0.45); }
+    .bg-gradient-to-br { background-image: linear-gradient(to bottom right, #2563eb, #f43f5e); }
+    .bg-gradient-to-r { background-image: linear-gradient(to right, #2563eb, #f43f5e); }
+    .text-white { color: #ffffff; } .text-slate-400 { color: #94a3b8; } .text-slate-500 { color: #64748b; }
+    .text-slate-600 { color: #475569; } .text-slate-700 { color: #334155; } .text-slate-800 { color: #1e293b; } .text-slate-900 { color: #0f172a; }
+    .text-blue-100 { color: #dbeafe; } .text-blue-600 { color: #2563eb; } .text-blue-700 { color: #1d4ed8; }
+    .text-indigo-700 { color: #4338ca; } .text-indigo-800 { color: #3730a3; }
+    .text-emerald-700 { color: #047857; } .text-emerald-800 { color: #065f46; }
+    .text-amber-700 { color: #b45309; } .text-amber-800 { color: #92400e; } .text-amber-900 { color: #78350f; }
+    .text-rose-600 { color: #e11d48; } .text-rose-800 { color: #9f1239; } .text-rose-900 { color: #881337; }
+    .shadow-xs, .shadow { box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+    .shadow-md { box-shadow: 0 4px 12px rgba(15,23,42,0.08); }
+    .shadow-xl, .shadow-2xl { box-shadow: 0 20px 35px rgba(15,23,42,0.18); }
+    .opacity-0 { opacity: 0; } .opacity-50 { opacity: 0.5; }
+    .pointer-events-none { pointer-events: none; } .select-none { user-select: none; } .cursor-pointer { cursor: pointer; }
+    .object-cover { object-fit: cover; } .object-contain { object-fit: contain; }
+    .accent-blue-600 { accent-color: #2563eb; } .backdrop-blur-xs { backdrop-filter: blur(3px); }
+    .transition, .transition-all { transition: all 0.18s ease; } .ring-2 { box-shadow: 0 0 0 2px #60a5fa; }
+    .hover\:bg-white:hover { background-color: #ffffff; } .hover\:bg-slate-50:hover { background-color: #f8fafc; } .hover\:bg-slate-100:hover { background-color: #f1f5f9; }
+    .hover\:border-slate-300:hover { border-color: #cbd5e1; }
+    .hover\:bg-slate-200:hover { background-color: #e2e8f0; } .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:bg-slate-900:hover { background-color: #0f172a; } .hover\:bg-blue-50:hover { background-color: #eff6ff; }
+    .hover\:bg-blue-100:hover { background-color: #dbeafe; } .hover\:bg-blue-700:hover { background-color: #1d4ed8; }
+    .hover\:bg-indigo-100:hover { background-color: #e0e7ff; } .hover\:bg-indigo-700:hover { background-color: #4338ca; }
+    .hover\:bg-emerald-700:hover { background-color: #047857; } .hover\:bg-amber-100:hover { background-color: #fef3c7; }
+    .hover\:bg-rose-100:hover { background-color: #ffe4e6; } .hover\:bg-rose-500:hover { background-color: #f43f5e; } .hover\:bg-rose-600:hover { background-color: #e11d48; }
+    .hover\:text-white:hover { color: #ffffff; } .hover\:text-slate-900:hover { color: #0f172a; } .hover\:text-rose-600:hover { color: #e11d48; }
+    .hover\:border-blue-300:hover { border-color: #93c5fd; } .hover\:border-blue-400:hover { border-color: #60a5fa; }
+    .hover\:underline:hover { text-decoration: underline; } .hover\:opacity-95:hover { opacity: 0.95; }
+    .focus\:outline-none:focus { outline: none; } .focus\:border-blue-500:focus { border-color: #3b82f6; } .focus\:bg-white:focus { background-color: #ffffff; }
+    @media (min-width: 640px) { .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    @media (min-width: 1024px) { .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); } .lg\:col-span-4 { grid-column: span 4 / span 4; } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased min-h-screen flex flex-col">
+
+  <!-- Top Studio Header -->
+  <header class="bg-white border-b border-slate-200 px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 sticky top-0 z-30 shadow-xs">
+    <div class="flex items-center gap-3">
+      <div class="w-8 h-8 rounded-xl bg-gradient-to-br from-blue-600 to-rose-500 flex items-center justify-center text-white font-bold text-sm shadow-xs">R</div>
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-sm font-bold text-slate-900">智能招聘海报与多渠道文案工作台</h1>
+          <span id="serverStatusBadge" class="text-xs px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-600">初始化中…</span>
+        </div>
+        <p class="text-[11px] text-slate-500">支持「实习生招募 &amp; 正职社招」双模块独立保存 · 截图识图 / 本地上传 / 文字导入，一键生成套图、官网投递二维码与多渠道文案</p>
+      </div>
+    </div>
+
+    <!-- Focused Dual Recruitment Module Switcher + Utility Actions -->
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="grid grid-cols-2 gap-1.5 p-1 bg-slate-100/90 rounded-xl">
+        <button data-scenario="recruitment">🎓 实习生招募</button>
+        <button data-scenario="fulltime">💼 正职/社招招募</button>
+      </div>
+      <button id="btnOpenAiConfig" title="可选接入 OpenAI、DeepSeek、Gemini、豆包等兼容接口" class="h-8 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs text-slate-700 font-semibold transition flex items-center gap-1 whitespace-nowrap">🤖 AI模型：本地免费</button>
+      <button id="btnOpenPortableModal" title="一键下载工作台文件，发到其他电脑或给同事使用" class="h-8 px-3 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs text-blue-700 font-semibold transition flex items-center gap-1 whitespace-nowrap">📲 下载到其他电脑</button>
+      <button id="btnResetPreset" title="恢复预置示例数据" class="h-8 px-3 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs text-slate-600 font-medium transition whitespace-nowrap">↺ 恢复默认示例</button>
+    </div>
+  </header>
+
+  <!-- Main 3-Column Studio Grid -->
+  <main class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 max-w-[1760px] w-full mx-auto">
+
+    <!-- Left Column: Brand Config & Content Editor (4 cols) -->
+    <section class="lg:col-span-4 space-y-3 overflow-y-auto max-h-[calc(100vh-76px)] pr-1">
+      <!-- Global Brand & Desensitization Card -->
+      <div class="p-3.5 rounded-2xl bg-white border border-slate-200 shadow-xs space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-slate-800">🏢 全局品牌背书 & 脱敏过滤</span>
+          <div class="flex items-center gap-1.5">
+            <label class="text-[11px] px-2 py-0.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 cursor-pointer font-medium transition">
+              替换Logo <input id="fileLogoUpload" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-0.5">招聘/业务主体</label>
+            <input id="inpOrgName" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-0.5">办公地点 Base（留空隐藏）</label>
+            <input id="inpLocation" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] text-slate-500 mb-0.5">🚫 指定词自动剔除（逗号分隔）</label>
+          <input id="inpRedact" placeholder="如：内部代号, 保密项目名（逗号分隔）" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-rose-200 bg-rose-50/40 text-rose-900 focus:outline-none focus:border-rose-400" />
+        </div>
+
+        <div class="flex items-center justify-between pt-0.5 text-xs text-slate-700">
+          <label class="flex items-center gap-1.5 cursor-pointer select-none">
+            <input id="chkShowLogo" type="checkbox" class="rounded accent-blue-600" checked />
+            <span>展示品牌 Logo</span>
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer select-none">
+            <input id="chkHideHC" type="checkbox" class="rounded accent-blue-600" checked />
+            <span>自动隐去招聘人数</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Dynamic Scenario Editor -->
+      <div id="scenarioEditorContainer"></div>
+    </section>
+
+    <!-- Center Column: Multi-Spec Live Poster Canvas Preview & Export (4 cols) -->
+    <section class="lg:col-span-4 flex flex-col bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3 max-h-[calc(100vh-76px)]">
+      <!-- Equal-Width 2-Column Segmented Switcher -->
+      <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100/90 rounded-xl shrink-0">
+        <button data-format="xhs_3x4">📕 小红书 3:4 套图</button>
+        <button data-format="wechat_long">💬 微信群 / 朋友圈长图</button>
+      </div>
+
+      <!-- Multi-Slide Selector Strip + Canvas Height Mode Bar -->
+      <div id="slideStrip" class="flex items-center justify-between gap-2 pb-1 shrink-0"></div>
+
+      <!-- Live Canvas Stage -->
+      <div id="canvasStageWrapper" class="flex-1 bg-slate-100/80 rounded-xl border border-slate-200/80 p-3 flex items-start justify-center overflow-y-auto min-h-[380px]">
+        <canvas id="posterCanvas" class="rounded-xl shadow-md bg-white canvas-fit-standard my-auto"></canvas>
+      </div>
+
+      <!-- Bottom Export Action Bar -->
+      <div class="flex items-center justify-between gap-2 pt-1 shrink-0">
+        <span id="canvasDimLabel" class="text-[11px] text-slate-500 font-mono whitespace-nowrap">1800 × 2400 px</span>
+        <div class="grid grid-cols-2 gap-2 shrink-0">
+          <button id="btnDownloadCurrent" class="h-9 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 text-xs font-semibold transition flex items-center justify-center whitespace-nowrap">⬇️ 下载当前图</button>
+          <button id="btnDownloadAll" class="h-9 px-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-rose-500 hover:opacity-95 text-white text-xs font-semibold shadow-xs transition flex items-center justify-center whitespace-nowrap">📦 一键导出全套图</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Right Column: Multi-Channel Copywriting & HR Kit (4 cols) -->
+    <section class="lg:col-span-4 flex flex-col bg-white rounded-2xl border border-slate-200 shadow-xs p-4 space-y-3 max-h-[calc(100vh-76px)] overflow-y-auto">
+      <div class="space-y-2 border-b border-slate-100 pb-2.5">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-slate-800">✍️ 全渠道宣发文案 & HR 话术实时生成</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="btnAiPolishCopy" title="调用你配置的大模型深度重写润色当前渠道文案" class="text-[11px] px-2.5 py-1 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200/80 font-semibold transition whitespace-nowrap">✨ AI 润色文案</button>
+            <button id="btnDownloadCopyMd" class="text-[11px] px-2 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium transition whitespace-nowrap">📄 导出 .md</button>
+          </div>
+        </div>
+        <div class="grid grid-cols-4 gap-1.5 p-1 bg-slate-100/90 rounded-xl">
+          <button data-copy-tab="xhs">📕 小红书</button>
+          <button data-copy-tab="wechat_group">💬 微信群</button>
+          <button data-copy-tab="moments">⭕️ 朋友圈</button>
+          <button data-copy-tab="hr_kit">🤝 招聘话术</button>
+        </div>
+      </div>
+
+      <div id="copyPanelContent" class="flex-1"></div>
+    </section>
+  </main>
+
+  <!-- Universal Text / Brief Upload Modal (Supports JD & PR Launch / Report / Notice) -->
+  <div id="pasteModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-2xl w-full p-5 space-y-3 border border-slate-200">
+      <div class="flex items-center justify-between">
+        <h3 id="modalTitleText" class="text-sm font-bold text-slate-900">📝 文字上传（支持一次粘贴单个或多个岗位 JD）</h3>
+        <div class="flex items-center gap-2">
+          <button id="btnFillStdTemplate" class="hidden text-xs px-2.5 py-1 rounded-lg bg-blue-50 text-blue-600 hover:bg-blue-100 font-medium transition">📋 填入4要素标准模板</button>
+          <button id="btnCloseModal" class="text-slate-400 hover:text-slate-700 text-sm px-2">✕</button>
+        </div>
+      </div>
+      <div id="modalImgPreviews" class="flex gap-2 overflow-x-auto empty:hidden py-1"></div>
+      <p id="modalDescText" class="text-xs text-slate-500 leading-relaxed">
+        直接粘贴招聘系统中的岗位文字（含职位名称、需求部门、工作职责、任职资格），系统会自动剔除招聘人数与水印，自动生成匹配的亮点标签、总览图、各岗位详情图及多渠道文案。
+      </p>
+      <textarea id="txtRawJDInput" rows="9" placeholder="职位名称  广告算法实习生&#10;需求部门  新业务模型组&#10;工作职责&#10;- 针对广告核心任务（如CTR/CVR预估、出价优化、广告排序），设计、开发并部署基于深度学习的模型...&#10;任职资格&#10;- 硕士及以上学历，计算机相关专业..." class="w-full p-3 rounded-xl border border-slate-200 text-xs leading-relaxed focus:outline-none focus:border-blue-500"></textarea>
+      <div class="flex items-center justify-between pt-1">
+        <div id="modalModeRadios" class="flex items-center gap-4 text-xs text-slate-700">
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="parseImportMode" value="replace" checked class="accent-blue-600" /> 覆盖当前岗位列表
+          </label>
+          <label class="flex items-center gap-1.5 cursor-pointer">
+            <input type="radio" name="parseImportMode" value="append" class="accent-blue-600" /> 追加到当前岗位后
+          </label>
+        </div>
+        <button id="btnConfirmParseJD" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs">⚡ 立即解析生成</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Optional AI Model Connector Modal -->
+  <div id="aiConfigModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 space-y-3.5 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-base">🤖</span>
+          <h3 class="text-sm font-bold text-slate-900">AI 模型接口配置（选填增强）</h3>
+        </div>
+        <button id="btnCloseAiModal" class="text-slate-400 hover:text-slate-700 text-sm px-2">✕</button>
+      </div>
+
+      <div class="p-2.5 rounded-xl bg-blue-50/80 border border-blue-200/80 text-xs text-slate-700 leading-relaxed">
+        💡 <strong>零门槛说明</strong>：默认「本地免 API 模式」<strong>完全免费、断网可用、数据不出本机</strong>，换任何电脑直接能用！仅当你想调用外部大模型做<strong>灵动种草润色或复杂长文提炼</strong>时，才需开启下方接口。密钥仅保存在你当前浏览器本地。
+      </div>
+
+      <!-- 2-Mode Toggle -->
+      <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+        <button type="button" id="btnModeLocal" class="w-full py-2 px-2 rounded-lg text-xs font-semibold transition text-center">⚡ 本地免 API 模式（默认）</button>
+        <button type="button" id="btnModeExternalAi" class="w-full py-2 px-2 rounded-lg text-xs font-semibold transition text-center">🤖 接入外部大模型 API</button>
+      </div>
+
+      <!-- External API Fields -->
+      <div id="aiExternalFields" class="space-y-3 pt-0.5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1">1. 选择模型平台（自动填入接口地址）</label>
+          <select id="selAiProvider" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-white focus:outline-none focus:border-blue-500">
+            <option value="deepseek">🐋 DeepSeek 官方开放平台</option>
+            <option value="doubao">🌿 字节豆包 / 火山方舟（OpenAI兼容）</option>
+            <option value="gemini">✨ Google Gemini 官方兼容接口</option>
+            <option value="openai">🌐 OpenAI 官方接口</option>
+            <option value="custom">⚙️ 自定义 OpenAI 兼容接口</option>
+          </select>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1">
+            <label class="text-xs font-semibold text-slate-700">2. API Key（接口密钥）</label>
+            <button type="button" id="btnToggleKeyVis" class="text-[11px] text-blue-600 hover:underline">显示/隐藏</button>
+          </div>
+          <input id="inpAiApiKey" type="password" placeholder="粘贴你在对应平台申请的 API Key（如 sk-...）" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 font-mono focus:outline-none focus:border-blue-500" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">接口地址 Base URL（自动带出，可改）</label>
+            <input id="inpAiBaseUrl" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-blue-500" />
+          </div>
+          <div>
+            <label class="block text-[11px] text-slate-500 mb-1">模型名称 Model（可按需修改）</label>
+            <input id="inpAiModel" class="w-full px-2.5 py-1.5 text-xs rounded-lg border border-slate-200 font-mono focus:outline-none focus:border-blue-500" />
+          </div>
+        </div>
+
+        <div id="aiConnStatusBox" class="hidden p-2.5 rounded-xl text-xs leading-relaxed"></div>
+      </div>
+
+      <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+        <button type="button" id="btnTestAiConn" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">🔌 测试接口连通性</button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="btnSaveAiConfig" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition">💾 保存设置</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portable Export / Multi-Device Download Modal -->
+  <div id="portableModal" class="hidden fixed inset-0 z-50 bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full p-5 space-y-3.5 border border-slate-200">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="text-base">📲</span>
+          <h3 class="text-sm font-bold text-slate-900">下载工作台到其他电脑 / 发给同事使用</h3>
+        </div>
+        <button id="btnClosePortableModal" class="text-slate-400 hover:text-slate-700 text-sm px-2">✕</button>
+      </div>
+
+      <div class="p-2.5 rounded-xl bg-amber-50/80 border border-amber-200 text-xs text-amber-900 leading-relaxed">
+        ⚠️ <strong>温馨提示</strong>：地址栏里的 <code>127.0.0.1:8765</code> 代表「仅当前这台电脑本机可见」，直接复制这个网址发给别的电脑是打不开的。换电脑只需点击下方按钮下载文件发过去即可！
+      </div>
+
+      <div class="space-y-2.5">
+        <div id="RecruitStudioZipDownloadCard" class="p-3.5 rounded-xl border border-indigo-200 bg-indigo-50/60 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900">☁️ RecruitStudio内部 RecruitStudio 等网页托管平台上传包</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white font-semibold">纯内网零外网依赖</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            专为内部轻应用/网页托管平台定制（压缩包根目录直含标准英文名 <code>index.html</code>，已去除外网样式依赖，RecruitStudio内网秒开）。若平台要求传 zip 选左键，要求传单 HTML 选右键：
+          </p>
+          <div class="grid grid-cols-2 gap-2">
+            <a href="RecruitStudio_webapp_deploy.zip" download="RecruitStudio_webapp_deploy.zip" class="py-2 px-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold text-center transition">☁️ 下载 RecruitStudio 专用 .zip</a>
+            <a href="index_standalone.html" download="index.html" class="py-2 px-2 rounded-xl bg-white border border-indigo-200 hover:bg-indigo-50 text-indigo-700 text-xs font-semibold text-center transition">📄 下载单文件 index.html</a>
+          </div>
+        </div>
+
+        <div class="p-3.5 rounded-xl border border-blue-200 bg-blue-50/50 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900">方式 A：发微信/飞书给其他电脑（单文件双击即用）</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-blue-600 text-white font-semibold">零安装</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            下载后只有 1 个网页文件，发到任何 Windows 或 Mac 电脑，<strong>直接双击用浏览器打开就能用</strong>。
+          </p>
+          <button id="btnDlSingleHtml" class="w-full py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-xs transition">⬇️ 下载「免安装单文件版 (.html)」</button>
+        </div>
+
+        <div id="fullZipDownloadCard" class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/70 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-slate-900">方式 B：全功能本地包（含离线截图直接认字）</span>
+            <span class="text-[10px] px-2 py-0.5 rounded-full bg-slate-700 text-white font-semibold">完整文件夹</span>
+          </div>
+          <p class="text-xs text-slate-600 leading-relaxed">
+            发到新电脑解压后：<strong>Mac</strong> 双击 <code>启动宣发工作台.command</code>；<strong>Windows</strong> 双击 <code>启动宣发工作台_Windows.bat</code>。
+          </p>
+          <a id="linkDlFullZip" href="Recruit_Poster_Studio_Offline.zip" download="Recruit_Poster_Studio_Offline.zip" class="block w-full py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold text-center transition">📦 下载「完整工作台压缩包 (.zip)」</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-medium shadow-xl transition-all duration-200 opacity-0 pointer-events-none translate-y-2"></div>
+
+  <script src="assets_data.js?v=14"></script>
+  <script src="default_data.js?v=14"></script>
+  <script src="qrcode_gen.js?v=14"></script>
+  <script src="app.js?v=14"></script>
+</body>
+</html>
